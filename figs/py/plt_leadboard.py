@@ -6,8 +6,9 @@ import matplotlib.patches as mpatches
 plt.rcParams['font.family'] = 'sans-serif'
 plt.rcParams['font.sans-serif'] = ['Helvetica', 'Arial', 'DejaVu Sans']
 
-# Filtered Data (Top 10 models) - ONLY Non-Lin remains
+# Filtered Data (Top 10 models + Human) - ONLY Non-Lin remains
 models = [
+    "Human Expert",
     "Gemini-3-Pro",
     "Doubao-Seed-2.0-Pro",
     "Gemini-3-Flash",
@@ -20,10 +21,11 @@ models = [
     "Keye-VL-1-5-8B"
 ]
 
-non_lin = [49.4, 43.3, 42.5, 39.1, 38.6, 37.0, 36.1, 23.1, 21.8, 14.1]
+non_lin = [90.7, 49.4, 43.3, 42.5, 39.1, 38.6, 37.0, 36.1, 23.1, 21.8, 14.1]
 
 # Extract EXACT sequence of colors from the reference image from left to right
 model_colors_exact = [
+    '#9CA3AF',  # 0. Human Expert (Neutral Gray)
     '#5CA85C',  # 1. Green
     '#1E1E1E',  # 2. Black
     '#C48361',  # 3. Brown

@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Video-MME v2: Evaluating True Understanding and Reasoning in Video MLLMs</title>
+    <link rel="icon" href="figs/logos/web_logo.png" type="image/png">
     <style>
         :root {
             --primary-color: #1a1a2e;
@@ -4504,7 +4505,7 @@
 
     // Leaderboard Data - each metric has [w_sub, wo_sub]; updated from benchmark final_rating (level_1, level_2, level_3, relevance_linear_score, logic_score)
     const leaderboardDataRaw = [
-        { name: "Human Expert", logo: "human", type: "human", frames: "-", level1: [96.80, null], level2: [95.48, null], level3: [93.46, null], relevance: [94.89, null], logic: [95.02, null], overall: [90.69, null], avg_acc: [94.94, null] },
+        { name: "Human Expert", logo: "human", type: "human", frames: "-", level1: [94.8276, null], level2: [91.1228, null], level3: [87.9406, null], relevance: [91.6667, null], logic: [88.8538, null], overall: [90.6786, null], avg_acc: [94.94, null] },
         { name: "Gemini-3-Flash", logo: "gemini", type: "proprietary", omni: true, frames: "1fps", level1: [58.33743842, 41.47905759], level2: [44.82962213, 37.37139918], level3: [31.66426513, 24.95183044], relevance: [44.91054159, 35.57021912], logic: [38.1577381, 27.98860911], overall: [42.53816395, 32.86805556], avg_acc: [61.09, 52.36] },
         { name: "Gemini-3-Pro", logo: "gemini", type: "proprietary", omni: true, frames: "1fps", level1: [63.95320197, 43.23275862], level2: [50.00669344, 45.3564257], level3: [40.55316092, 30.1532567], relevance: [50.75867052, 39.727842], logic: [46.98546856, 35.38997628], overall: [49.43333333, 38.20416667], avg_acc: [66.06, 56.84] },
         { name: "GPT-5", logo: "openai", type: "proprietary", frames: "50", level1: [44.54301075, 32.15457686], level2: [39.11504425, 28.63319386], level3: [31.05152471, 21.3255287], relevance: [37.4046841, 28.13139059], logic: [36.29475309, 23.18126521], overall: [36.99359854, 26.3537571], avg_acc: [55.62, 44.69] },
