@@ -1236,16 +1236,22 @@
             max-width: 100%;
             box-sizing: border-box;
         }
-        /* 两图占比：改 first-child / last-child 的 flex 第一个数即可，如 1.2 与 1 约为 55% : 45%，1.5 与 1 约为 60% : 40%，2 与 1 约为 67% : 33% */
+        /* 两图占比：根据长宽比调整 flex 以实现高度一致 */
         .figures-row figure {
             flex: 1 1 0;
             min-width: 0;
             margin: 0;
         }
-        .figures-row figure:first-child {
-            flex: 1.0 1 0;
+        .figures-row.row-1 figure:first-child {
+            flex: 1.27 1 0;
         }
-        .figures-row figure:last-child {
+        .figures-row.row-1 figure:last-child {
+            flex: 1 1 0;
+        }
+        .figures-row.row-2 figure:first-child {
+            flex: 1 1 0;
+        }
+        .figures-row.row-2 figure:last-child {
             flex: 1 1 0;
         }
         .figures-row figure img {
@@ -2039,10 +2045,15 @@
 
 <header>
     <div class="nav-container">
-        <a href="#" class="logo">
-            <span class="logo-badge">Video-MME</span>
-            <span class="logo-version">v2</span>
-        </a>
+        <!-- Language Switcher -->
+        <div class="lang-switcher" style="margin-left: 0;">
+            <button class="lang-btn active" onclick="switchLanguage('en')" id="lang-en">
+                <span class="flag">🇺🇸</span>EN
+            </button>
+            <button class="lang-btn" onclick="switchLanguage('zh')" id="lang-zh">
+                <span class="flag">🇨🇳</span>中文
+            </button>
+        </div>
         <div class="nav-right">
             <nav class="nav-links">
                 <!-- English Navigation -->
@@ -2060,15 +2071,6 @@
                 <a href="#dataset" data-lang-zh>数据集</a>
                 <a href="#analysis" data-lang-zh>分析</a>
             </nav>
-            <!-- Language Switcher -->
-            <div class="lang-switcher">
-                <button class="lang-btn active" onclick="switchLanguage('en')" id="lang-en">
-                    <span class="flag">🇺🇸</span>EN
-                </button>
-                <button class="lang-btn" onclick="switchLanguage('zh')" id="lang-zh">
-                    <span class="flag">🇨🇳</span>中文
-                </button>
-            </div>
         </div>
     </div>
 </header>
@@ -2295,8 +2297,8 @@
         <div class="leaderboard-table-wrapper">
             <table class="leaderboard-table" id="leaderboardTable">
                 <caption class="leaderboard-caption">
-                    <span data-lang-en><strong>Table definitions:</strong> <em>w. sub</em> = with subtitle; <em>wo sub</em> = without subtitle. For Omni models, <em>wo sub</em> represents the model's performance without audio (muted). For certain Omni models that are only reported with raw-audio input (e.g., <strong>Gemini 3.0 Flash</strong>, <strong>Gemini 3.0 Pro</strong>), we place the raw-audio result under <em>w. sub</em>, and show <em>wo sub</em> as &quot;/&quot; when no separate subtitle-free result is reported. <em>Sorting:</em> models with <em>w. sub</em> results are ranked by <em>w. sub</em>; otherwise by <em>wo sub</em>. <em>Frames</em> = video sampling rate (e.g., 1fps). <em>Level 1/2/3</em> = three cognitive levels (Information Retrieval &amp; Aggregation, Temporal Understanding, Complex Reasoning). <em>Capability Consistency</em> = consistency across dimensions. <em>Reasoning Coherence</em> = coherence along logic chains. <em>Avg Acc</em> = average accuracy across the five dimensions. <em>Non-Lin Score</em> = group-level metric (Grouped Non-Linear evaluation).</span>
-                    <span data-lang-zh><strong>表头说明：</strong><em>w. sub</em> = 使用字幕；<em>wo sub</em> = 不使用字幕。对于 Omni 模型，<em>wo sub</em> 表示模型在无音频（静音）条件下的性能。对于部分仅报告原始语音输入结果的 Omni 模型（如 <strong>Gemini 3.0 Flash</strong>、<strong>Gemini 3.0 Pro</strong>），我们将该结果记入 <em>w. sub</em>；若没有单独的无字幕结果，则 <em>wo sub</em> 显示为 &quot;/&quot;。<em>排序：</em>有 <em>w. sub</em> 结果的模型按 <em>w. sub</em> 排序，否则按 <em>wo sub</em> 排序。<em>Frames</em> = 视频采样帧率（如 1fps）。<em>Level 1/2/3</em> = 三个认知层级（信息检索与聚合、时序理解、复杂推理）。<em>能力一致性</em> = 跨维度一致性。<em>推理连贯性</em> = 沿逻辑链的连贯性。<em>Avg Acc</em> = 五维度平均准确率。<em>Non-Lin Score</em> = 组级别指标（Grouped Non-Linear 评估）。</span>
+                    <span data-lang-en><strong>Table definitions:</strong> <em>w. sub</em> = with subtitle; <em>wo sub</em> = without subtitle. For Omni models, <em>wo sub</em> represents the model's performance without audio (muted), and <em>w. sub</em> represents the results with audio input (non-text subtitles). <em>Avg Acc</em> = average accuracy across the five dimensions. <em>Non-Lin Score</em> = group-level metric (Grouped Non-Linear evaluation). Due to API limitations, Gemini was tested by sampling and compressing videos to 60M, and GPT-5 was tested using 50-frame inputs.</span>
+                    <span data-lang-zh><strong>表头说明：</strong><em>w. sub</em> = 使用字幕；<em>wo sub</em> = 不使用字幕。对于 Omni 模型，<em>wo sub</em> 表示模型在无音频（静音）条件下的性能，<em>w. sub</em> 表示语音输入（非文本字幕）下的结果。<em>Avg Acc</em> = 五维度平均准确率。<em>Non-Lin Score</em> = 组级别指标（Grouped Non-Linear 评估）。由于 API 限制，Gemini 是将视频抽帧压缩到 60M 后进行测试，GPT-5 采用 50 帧输入测试。</span>
                 </caption>
                 <thead>
                     <tr class="leaderboard-header-row-main">
@@ -4017,7 +4019,7 @@
                     </div>
                 </div>
 
-                <div class="figures-row">
+                <div class="figures-row row-1">
                     <figure>
                         <img src="figs/exps/data_sta.png" 
                             alt="Video-MME V2 数据统计" 
@@ -4025,13 +4027,13 @@
                         <figcaption>Figure 2：视频长度、以及问题与选项长度分布</figcaption>
                     </figure>
                     <figure>
-                        <img src="figs/imgs/video_category.png" 
+                        <img src="figs/imgs/video_category_cropped.png" 
                             alt="Video-MME V2 视频类别分布（旭日图）" 
-                            style="width:100%; height:auto; display:block; margin:0 auto;">
+                            style="width:100%; height:auto; display:block; margin:0 auto; border:1px solid #ddd; box-shadow: 0 2px 6px rgba(0,0,0,0.1); border-radius:8px;">
                         <figcaption>Figure 3：视频类别分布，含4个一级类别、32个二级类别</figcaption>
                     </figure>
                 </div>
-                <div class="figures-row">
+                <div class="figures-row row-2">
                     <figure>
                         <img src="figs/exps/video_publish_month.png" 
                             alt="Video-MME V2 视频发布时间分布" 
@@ -4041,7 +4043,7 @@
                     <figure>
                         <img src="figs/exps/video_viewcount.png" 
                             alt="Video-MME V2 视频观看量分布" 
-                            style="width:100%; height:auto; display:block; margin:0 auto;">
+                            style="width:100%; height:auto; display:block; margin:0 auto; border:1px solid #ddd; box-shadow: 0 2px 6px rgba(0,0,0,0.1); border-radius:8px;">
                         <figcaption>Figure 5：视频观看量分布</figcaption>
                     </figure>
                 </div>
@@ -4159,10 +4161,10 @@
             </div>
             <div class="analysis-card-body" style="padding: 20px;">
                 <p data-lang-en style="margin-bottom: 1rem;">
-                    <strong>1. Overall Q1→Q4 accuracy trend:</strong> We report overall accuracy from Q1 to Q4 for five models (three proprietary and two open-source) on both 「capability consistency」 and 「reasoning coherence」 question groups, and analyze from both data and model perspectives.
+                    <strong>1. Overall Q1→Q4 accuracy trend:</strong> We report overall accuracy from Q1 to Q4 for five models (four proprietary and one open-source) on both 「capability consistency」 and 「reasoning coherence」 question groups, and analyze from both data and model perspectives.
                 </p>
                 <p data-lang-zh style="margin-bottom: 1rem;">
-                    <strong>1. Q1→Q4 的整体准确率趋势：</strong>我们统计了 5 个模型（3 个闭源和 2 个开源）在「能力一致性」与「推理连贯性」两类问题组中 Q1→Q4 的整体准确率，并从数据和模型两个视角进行分析。
+                    <strong>1. Q1→Q4 的整体准确率趋势：</strong>我们统计了 5 个模型（4 个闭源和 1 个开源）在「能力一致性」与「推理连贯性」两类问题组中 Q1→Q4 的整体准确率，并从数据和模型两个视角进行分析。
                 </p>
                 <p data-lang-en style="margin-bottom: 0.5rem;">
                     <strong>（1）Data perspective:</strong> In the 「capability consistency」 group, accuracy across Q1–Q4 is similar for all models, indicating that difficulty is well balanced across question indices. In the 「reasoning coherence」 group, accuracy consistently decreases from Q1 to Q4 for all models, indicating that difficulty increases along the sequence—consistent with our design.
@@ -4171,27 +4173,27 @@
                     <strong>（1）数据角度：</strong>在「能力一致性」组中，各模型在 Q1→Q4 上的准确率整体接近，说明不同编号题目的总体难度分布较为均衡。而在「推理连贯性」组中，所有模型的准确率均呈现 Q1→Q4 逐步下降的趋势，表明组内题目难度按序递增。这符合我们的原始设定。
                 </p>
                 <p data-lang-en style="margin-bottom: 0.5rem;">
-                    <strong>（2）Model perspective:</strong> In the 「capability consistency」 group, <strong>GPT-5</strong> has the smallest variation in Q1–Q4 accuracy, showing stronger stability. In the 「reasoning coherence」 group, differences across models from Q1 to Q4 reflect divergence in reasoning-chain ability. For example, comparing <strong>GPT-5</strong> with <strong>Doubao-Seed-1.6</strong> / <strong>Qwen3-VL-235B-A22B-Instruct</strong>, as reasoning depth increases from Q1 to Q4, GPT-5’s relative advantage grows and it eventually overtakes, indicating stronger inference ability on complex reasoning chains.
+                    <strong>（2）Model perspective:</strong> In the 「capability consistency」 group, <strong>Gemini-3-Pro</strong> and <strong>GPT-5</strong> exhibit only marginal fluctuations in accuracy from Q1 to Q4, indicating stronger stability. In the 「reasoning coherence」 group, models differ substantially in the smoothness of their performance decay from Q1 to Q4. We hypothesize that this variation reflects differences in the evidence sources underlying model predictions. For models operating with fewer sampled frames (e.g., <strong>GPT-5</strong>) or with weaker video understanding ability, responses may rely more heavily on textual cues or superficial patterns, resulting in more pronounced fluctuations as reasoning depth increases. In contrast, models with stronger video understanding are more likely to ground their reasoning in the video content itself, and therefore exhibit a smoother degradation trend as reasoning depth increases.
                 </p>
                 <p data-lang-zh style="margin-bottom: 1rem;">
-                    <strong>（2）模型角度：</strong>在「能力一致性」组中，<strong>GPT-5</strong> 的 Q1→Q4 准确率波动最小，体现更强的能力稳定性。在「推理连贯性」组中，不同模型在 Q1→Q4 的表现变化反映出模型在推理链条上的能力分化。例如，对比 <strong>GPT-5</strong> 与 <strong>Doubao-Seed-1.6</strong> / <strong>Qwen3-VL-235B-A22B-Instruct</strong>，随着 Q1→Q4 推理深度增加，<strong>GPT-5</strong> 的相对优势逐步扩大并实现反超，表明其在复杂推理链条下具备更强的推断能力。
+                    <strong>（2）模型角度：</strong>在「能力一致性」组中，<strong>Gemini-3-Pro</strong> 与 <strong>GPT-5</strong>的 Q1→Q4 准确率波动很小，体现更强的稳定性。在「推理连贯性」组中，不同模型在 Q1→Q4 的下降平滑程度存在明显差异。我们推测，这种差异可能反映了模型推理依据的不同：对于帧数较低（GPT-5）或视频理解较弱的模型，其回答更可能依赖文本线索或表面模式进行猜测，因此随着推理深度的增加，性能下降的波动更为明显；相比之下，视频理解较强的模型更倾向基于视频信息本身进行推理，因此随着推理深度增加，下降的趋势更加平滑。
                 </p>
                 <p data-lang-en style="margin-bottom: 0.5rem;">
-                    <strong>2. Mean and variance in the 「capability consistency」 group:</strong> We further report mean and variance of overall Q1–Q4 accuracy for nine models (four proprietary and five open-source) on the 「capability consistency」 group. As shown in the rightmost plot, the horizontal and vertical axes represent average performance and result stability respectively, jointly characterizing both performance and robustness of video understanding. We have the following observations:
+                    <strong>2. Mean and variance in the 「capability consistency」 group:</strong> We further report mean and variance of overall Q1–Q4 accuracy for eight models (six proprietary and two open-source) on the 「capability consistency」 group. As shown in the rightmost plot, the horizontal and vertical axes represent average performance and result stability respectively, jointly characterizing both performance and robustness of video understanding. We have the following observations:
                 </p>
                 <p data-lang-zh style="margin-bottom: 0.5rem;">
-                    <strong>2. 「能力一致性」组的均值与方差：</strong>我们进一步统计了 9 个模型（4 个闭源 5 个开源）在「能力一致性」组上 Q1→Q4 整体准确率的均值与方差。如最右侧图所示，横轴与纵轴分别对应模型的平均表现与结果稳定性，从而同时刻画视频理解能力的性能与鲁棒性。主要观察到两点结论：
+                    <strong>2. 「能力一致性」组的均值与方差：</strong>我们进一步统计了 8 个模型（6 个闭源 2 个开源）在「能力一致性」组上 Q1→Q4 整体准确率的均值与方差。如最右侧图所示，横轴与纵轴分别对应模型的平均表现与结果稳定性，从而同时刻画视频理解能力的性能与鲁棒性。主要观察到两点结论：
                 </p>
                 <p data-lang-en style="margin-bottom: 0.5rem;">
-                    （1）<strong>Gemini-3-Pro</strong> has the highest mean accuracy, and <strong>GPT-5</strong> the smallest variance—representing the strongest performance and the strongest stability respectively.<br>
+                    （1）<strong>Gemini-3-Pro</strong> achieves the highest mean accuracy, indicating the strongest overall performance. At the same time, it exhibits the smallest variance, demonstrating the best stability. <strong>GPT-5</strong> and <strong>Kimi-K2.5</strong> follow closely in terms of stability, also showing strong robustness.<br>
                     （2）Overall, proprietary models outperform open-source models both in performance and in stability.
                 </p>
                 <p data-lang-zh style="margin-bottom: 1rem;">
-                    （1）<strong>Gemini-3-Pro</strong> 的平均准确率最高，而 <strong>GPT-5</strong> 的方差最小，分别表现出最强的性能与最强的稳定性。<br>
-                    （2）整体而言，闭源模型不仅在性能上优于开源模型，在稳定性方面也呈现出优势。
+                    （1）<strong>Gemini-3-Pro</strong> 取得了最高的平均准确率，整体性能最强；同时，其方差最小，表现出最佳稳定性。<strong>GPT-5</strong> 与 <strong>Kimi-K2.5</strong> 在稳定性方面紧随其后，同样展现出较强鲁棒性。<br>
+                    （2）整体而言，闭源模型不仅在性能上优于开源模型，在稳定性方面也呈现优势。
                 </p>
                 <figure class="figure-full-width">
-                    <img src="figs/exps/q1-q4_models_acc_0226.png"
+                    <img src="figs/exps/q1-q4_models_acc_0402.png"
                         alt="Q1-Q4 accuracy and mean/variance in capability consistency"
                         style="width:100%; max-width:100%; height:auto; display:block; margin:0 auto; border:1px solid #ddd; box-shadow: 0 2px 6px rgba(0,0,0,0.1); border-radius:8px;">
                     <figcaption data-lang-en>Figure 6: Overall Q1→Q4 accuracy in 「capability consistency」 and 「reasoning coherence」 groups, and mean &amp; variance in the 「capability consistency」 group.</figcaption>
@@ -4502,11 +4504,12 @@
 
     // Leaderboard Data - each metric has [w_sub, wo_sub]; updated from benchmark final_rating (level_1, level_2, level_3, relevance_linear_score, logic_score)
     const leaderboardDataRaw = [
+        { name: "Human Expert", logo: "human", type: "human", frames: "-", level1: [96.80, null], level2: [95.48, null], level3: [93.46, null], relevance: [94.89, null], logic: [95.02, null], overall: [90.69, null], avg_acc: [94.94, null] },
         { name: "Gemini-3-Flash", logo: "gemini", type: "proprietary", omni: true, frames: "1fps", level1: [58.33743842, 41.47905759], level2: [44.82962213, 37.37139918], level3: [31.66426513, 24.95183044], relevance: [44.91054159, 35.57021912], logic: [38.1577381, 27.98860911], overall: [42.53816395, 32.86805556], avg_acc: [61.09, 52.36] },
         { name: "Gemini-3-Pro", logo: "gemini", type: "proprietary", omni: true, frames: "1fps", level1: [63.95320197, 43.23275862], level2: [50.00669344, 45.3564257], level3: [40.55316092, 30.1532567], relevance: [50.75867052, 39.727842], logic: [46.98546856, 35.38997628], overall: [49.43333333, 38.20416667], avg_acc: [66.06, 56.84] },
         { name: "GPT-5", logo: "openai", type: "proprietary", frames: "50", level1: [44.54301075, 32.15457686], level2: [39.11504425, 28.63319386], level3: [31.05152471, 21.3255287], relevance: [37.4046841, 28.13139059], logic: [36.29475309, 23.18126521], overall: [36.99359854, 26.3537571], avg_acc: [55.62, 44.69] },
         { name: "Doubao-Seed-2.0-Pro-260215", logo: "doubao", type: "proprietary", frames: "1fps", level1: [54.44925743, 41.32389163], level2: [46.97958501, 42.62215529], level3: [34.12584054, 26.21408046], relevance: [43.68955513, 37.06647399], logic: [42.52965599, 31.62514828], overall: [43.28111947, 35.15520833], avg_acc: [60.53, 53.12] },
-        { name: "Kimi-K2.5", logo: "kimi", type: "proprietary", frames: "64", level1: [null, 30.45566502], level2: [null, 32.75267738], level3: [null, 21.64865514], relevance: [null, 28.67292871], logic: [null, 24.88839286], overall: [null, 27.34668335], avg_acc: [null, 45.96] },
+        { name: "Kimi-K2.5", logo: "kimi", type: "proprietary", frames: "64", level1: [44.29392447, 30.45566502], level2: [39.9796748, 32.75267738], level3: [28.49879227, 21.64865514], relevance: [36.04005792, 28.67292871], logic: [36.19565217, 24.88839286], overall: [36.09414358, 27.34668335], avg_acc: [54.43, 45.96] },
         { name: "Qwen3-VL-4B-Instruct", logo: "qwen", type: "open", frames: "64", level1: [23.61042693, 16.35057471], level2: [14.62349398, 9.54819277], level3: [16.19252874, 10.26101533], relevance: [16.34152216, 11.5004817], logic: [19.88582444, 11.73932384], overall: [17.6, 11.6], avg_acc: [34.1, 26.2] },
         { name: "Qwen3-VL-8B-Instruct", logo: "qwen", type: "open", frames: "64", level1: [21.83908046, 15.36535304], level2: [16.97791165, 12.46485944], level3: [16.93247126, 10.71599617], relevance: [17.0761079, 13.15028902], logic: [20.25207592, 11.12841044], overall: [18.2, 12.4], avg_acc: [35.7, 27.9] },
         { name: "Qwen3-VL-30B-A3B-Instruct", logo: "qwen", type: "open", frames: "64", level1: [18.03571429, 9.25082102], level2: [17.64558233, 7.71251673], level3: [15.56633142, 7.09051724], relevance: [15.69123314, 8.46579961], logic: [18.96204033, 6.66221827], overall: [16.8, 7.8], avg_acc: [33.2, 21.3] },
@@ -4604,6 +4607,7 @@
 
     // Logo SVGs - 添加新的logo
     const logos = {
+        human: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:100%;height:100%;padding:2px;background:#e2e8f0;border-radius:6px;color:#475569;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>`,
         openai: `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.0462 6.0462 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.4848 4.4848 0 0 1 2.3655-1.9723V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.453l-.142.0805L8.704 5.4599a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l3.1028-1.7999 3.1028 1.7999v3.5916l-3.1028 1.7999-3.1028-1.7999z" fill="#000"/></svg>`,
         qwen: `<img src="https://upload.wikimedia.org/wikipedia/commons/6/69/Qwen_logo.svg" alt="Qwen" style="width:100%;height:100%;">`,
         gemini: `<img src="figs/logos/gemini_logo.jpg" alt="Gemini" style="width:100%;height:100%;">`,
